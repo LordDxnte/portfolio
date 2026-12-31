@@ -3,98 +3,165 @@ import { getCollection } from "astro:content"
 import PageLayout from "@layouts/PageLayout.astro"
 import ArrowCard from "@components/ArrowCard"
 import { SITE, SOCIALS } from "@consts"
-import TwinklingStars from "@components/TwinklingStars.astro"
-import MeteorShower from "@components/MeteorShower.astro"
 
 const projects = (await getCollection("projects"))
   .filter(project => !project.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0,3)
+  .slice(0, 3)
 ---
 
 <PageLayout title="Home" description={SITE.DESCRIPTION}>
 
-  <div class='absolute inset-0 block dark:hidden'>
-    <div id='particles1' class='fixed inset-0'></div>
-    <div id='particles2' class='fixed inset-0'></div>
-    <div id='particles3' class='fixed inset-0'></div>
-  </div>
-
-  <div class='absolute inset-0 bg-black hidden dark:block'>
-    <div id='stars1' class='fixed inset-0'></div>
-    <div id='stars2' class='fixed inset-0'></div>
-    <div id='stars3' class='fixed inset-0'></div>
-  </div>
-
-  <div id="galaxy" class="fixed inset-0">
-    <div class="hidden dark:block">
-      <TwinklingStars/>
-      <MeteorShower/>
-    </div>
-  </div>
-
   <script is:inline src="/js/bg.js"></script>
-  
-  <section class="relative h-screen w-full">
-    <div id="planetcont" class='animate absolute inset-0 top-1/4 overflow-hidden'>
-      <div id="crescent" class='absolute top-0 left-1/2 -translate-x-1/2 w-[250vw] min-h-[100vh] aspect-square rounded-full p-[1px] bg-gradient-to-b from-black/25 dark:from-white/75 from-0% to-transparent to-5%'>
-        <div id="planet" class='w-full h-full bg-white dark:bg-black rounded-full p-[1px] overflow-hidden flex justify-center'>
-          <div id="blur" class='w-full h-20 rounded-full bg-neutral-900/25 dark:bg-white/25 blur-3xl'/>
-        </div>
+
+  <section id="hero-scene" class="hero-scene relative min-h-screen w-full overflow-hidden flex items-center justify-center bg-[var(--bg-base)]">
+    <!-- Dark Mode: High-Res Pixel-Art Burning Eclipse + Live Fire/Star Animations -->
+    <div class="hidden dark:block absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+      <div class="hero-pointer-sky absolute -inset-4">
+        <img
+          src="/images/hero-eclipse-dark.webp"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+          class="hero-eclipse-art absolute inset-0 w-full h-full object-cover object-[center_42%]"
+        />
+        <div class="eclipse-fire-pulse"></div>
+        <div class="eclipse-fire-flicker"></div>
+      </div>
+
+      <!-- Subtle Pixel Shooting Stars -->
+      <div class="shooting-star shooting-star-1"></div>
+      <div class="shooting-star shooting-star-2"></div>
+    </div>
+
+    <!-- Light Mode: High-Res Parchment Pixel-Art Celestial Eclipse -->
+    <div class="block dark:hidden absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+      <div class="hero-pointer-sky absolute -inset-4">
+        <img
+          src="/images/hero-eclipse-light.webp"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+          class="hero-eclipse-art absolute inset-0 w-full h-full object-cover object-[center_40%]"
+        />
       </div>
     </div>
-    <div class="animate absolute h-full w-full flex items-center justify-center">
-      <div class='relative w-full h-full flex items-center justify-center'>
-        <div class='p-5 text-center'>
-          <p class='animated text-lg md:text-xl lg:text-2xl font-semibold opacity-75'>
-            Hello, I am ...
-          </p>
-          <p class='animated text-2xl md:text-3xl lg:text-4xl font-bold uppercase text-black dark:text-white'>
-            Umais Jafry
-          </p>
-          <p class='animated text-sm md:text-base lg:text-lg opacity-75'>
-            Python Backend & AI Automation Engineer. Creator of Eclipse of the Order.
-          </p>
-          <div id="ctaButtons" class='animated flex flex-wrap gap-4 justify-center mt-5'>
-            <a href='/projects' class='py-2 px-4 rounded truncate text-xs md:text-sm lg:text-base bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend'>
-              View my work
-            </a>
-            <a href='/Umais_Jafry_Resume.pdf' target='_blank' rel='noopener noreferrer' class='py-2 px-4 truncate rounded text-xs md:text-sm lg:text-base border border-black/25 dark:border-white/25 hover:bg-black/5 hover:dark:bg-white/15 blend'>
-              Resume
-            </a>
-            <a href='#contact' class='py-2 px-4 truncate rounded text-xs md:text-sm lg:text-base border border-black/25 dark:border-white/25 hover:bg-black/5 hover:dark:bg-white/15 blend'>
-              Get in touch
-            </a>
-          </div>
+
+    <!-- Balanced Atmospheric Scrims -->
+    <div class="hidden dark:block hero-scrim-dark absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+    <div class="block dark:hidden hero-scrim-light absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Twinkling Pixel Stars & Rising Solar Embers (Dark) -->
+    <div class="hidden dark:block hero-pointer-stars absolute -inset-6 z-[2] pointer-events-none overflow-hidden" aria-hidden="true">
+      <div id="stars-twinkle-1" class="absolute inset-0"></div>
+      <div id="stars-twinkle-2" class="absolute inset-0"></div>
+      <div id="stars-twinkle-3" class="absolute inset-0"></div>
+      <div id="embers1" class="absolute inset-0"></div>
+      <div id="embers2" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Subtle Gold & Crimson Celestial Flecks (Light) -->
+    <div class="block dark:hidden absolute inset-0 z-[2] pointer-events-none overflow-hidden" aria-hidden="true">
+      <div id="ash1" class="absolute inset-0"></div>
+      <div id="ash2" class="absolute inset-0"></div>
+    </div>
+
+    <div class="animate relative z-10 w-full flex items-center justify-center px-5 pt-20 pb-12">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="font-pixel text-xs md:text-sm uppercase tracking-[0.2em] text-[var(--accent-gold)] mb-3 hero-text-shadow">
+          Hello, I am ...
+        </p>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-[0.12em] text-[var(--text-primary)] hero-title-shadow">
+          Umais Jafry
+        </h1>
+        <p class="font-sans text-[15px] md:text-base lg:text-lg font-medium text-[var(--text-primary)]/90 dark:text-[#e8e2d5]/90 max-w-xl mx-auto mt-4 leading-relaxed hero-text-shadow">
+          Python Backend &amp; AI Automation Engineer. Creator of Eclipse of the Order.
+        </p>
+        <div id="ctaButtons" class="flex flex-wrap gap-3 md:gap-4 justify-center mt-8">
+          <a href="/projects" class="pixel-btn-primary">
+            View my work
+          </a>
+          <a href="/Umais_Jafry_Resume.pdf" target="_blank" rel="noopener noreferrer" class="pixel-btn-secondary">
+            Resume
+          </a>
+          <a href="#contact" class="pixel-btn-secondary">
+            Get in touch
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="relative bg-white dark:bg-black">
-    <div class="mx-auto max-w-screen-sm p-5 space-y-24 pb-16">
+  <script is:inline>
+    function initHeroParallax() {
+      const hero = document.getElementById("hero-scene")
+      if (!hero) return
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+      if (!window.matchMedia("(pointer: fine)").matches) return
+
+      let rafId = null
+      let targetX = 0
+      let targetY = 0
+
+      function onMove(event) {
+        const rect = hero.getBoundingClientRect()
+        if (rect.height <= 0 || rect.width <= 0) return
+        targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2
+        targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2
+        if (rafId === null) {
+          rafId = requestAnimationFrame(() => {
+            hero.style.setProperty("--px", targetX.toFixed(3))
+            hero.style.setProperty("--py", targetY.toFixed(3))
+            rafId = null
+          })
+        }
+      }
+
+      function onLeave() {
+        targetX = 0
+        targetY = 0
+        hero.style.setProperty("--px", "0")
+        hero.style.setProperty("--py", "0")
+      }
+
+      hero.addEventListener("pointermove", onMove, { passive: true })
+      hero.addEventListener("pointerleave", onLeave, { passive: true })
+    }
+
+    initHeroParallax()
+    document.addEventListener("astro:after-swap", initHeroParallax)
+  </script>
+
+  <div class="relative z-10 bg-[var(--bg-base)]">
+    <div class="mx-auto max-w-screen-sm px-5 pb-16 pt-4 space-y-16">
+
+      <div class="gothic-divider" aria-hidden="true">
+        <span class="gothic-divider-sigil"></span>
+      </div>
 
       <section class="animate">
-        <article>
-          <p>I am a <b><i>Python backend developer</i></b>, <b><i>AI automation engineer</i></b>, and <b><i>indie game developer</i></b>.</p>
+        <div class="pixel-panel p-6 md:p-8 space-y-4 font-sans text-[15px] md:text-base leading-relaxed text-[var(--text-secondary)]">
+          <p>I am a <b class="text-[var(--text-primary)]"><i>Python backend developer</i></b>, <b class="text-[var(--text-primary)]"><i>AI automation engineer</i></b>, and <b class="text-[var(--text-primary)]"><i>indie game developer</i></b>.</p>
           <p>I build resilient, stateful systems across backend Python, autonomous AI workflows with CrewAI and Groq inference, and custom game engineering. From orchestrating multi-agent automation pipelines to shipping cross-platform software, I focus on turning complex logic into reliable, production-ready tools.</p>
-          <p>I recently completed <i>Eclipse of the Order</i>, a commercial dark 2D soulslike Metroidvania for Windows and macOS currently preparing for Steam release. I am available for remote Python backend, AI automation, and junior developer roles.</p>
-        </article>
+          <p>I recently completed <i class="text-[var(--text-primary)]">Eclipse of the Order</i>, a commercial dark 2D soulslike Metroidvania for Windows and macOS currently preparing for Steam release. I am available for remote Python backend, AI automation, and junior developer roles.</p>
+        </div>
       </section>
 
+      <div class="gothic-divider" aria-hidden="true">
+        <span class="gothic-divider-sigil"></span>
+      </div>
+
       <section class="animate">
-        <div class="space-y-4">
-          <div class="flex justify-between">
-            <p class="font-semibold text-black dark:text-white">
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-xl md:text-2xl font-bold tracking-wide text-[var(--text-primary)]">
               Recent projects
-            </p>
-            <a href="/projects" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
-              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
-                All projects
-              </span>
+            </h2>
+            <a href="/projects" class="font-pixel text-[13px] uppercase tracking-wider text-[var(--accent-gold)] hover:text-[var(--accent-crimson)] underline underline-offset-4 transition-colors duration-200">
+              All projects &rarr;
             </a>
           </div>
-          <ul class="space-y-4">
+          <ul class="space-y-5">
             {projects.map((project) => (
               <li>
                 <ArrowCard entry={project} />
@@ -104,29 +171,36 @@ const projects = (await getCollection("projects"))
         </div>
       </section>
 
+      <div class="gothic-divider" aria-hidden="true">
+        <span class="gothic-divider-sigil"></span>
+      </div>
+
       <section id="contact" class="animate">
-        <div>
-          <p class="font-semibold text-black dark:text-white">
-            Let's Connect
-          </p>
-          <p>
+        <div class="space-y-4">
+          <h2 class="font-display text-xl md:text-2xl font-bold tracking-wide text-[var(--text-primary)]">
+            Let&apos;s Connect
+          </h2>
+          <p class="text-[15px] md:text-base text-[var(--text-secondary)]">
             Reach out to me via email or on social media.
           </p>
-          <div class="grid grid-cols-4 gap-y-2 mt-4 auto-cols-min">
-            {SOCIALS.map(social => (
-              <div class="col-span-1 flex items-center gap-1">
-                <span class="whitespace-nowrap truncate">
-                  {social.NAME}
-                </span>
-              </div>
-              <div class="col-span-3 truncate">
-                <a href={social.HREF} target="_blank" class="w-fit col-span-3 group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
-                  <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
-                    {social.TEXT}
-                  </span>
-                </a>
-              </div>
-            ))}
+          <div class="pixel-panel p-5 md:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-y-3 sm:gap-y-4 gap-x-4">
+              {SOCIALS.map(social => (
+                <>
+                  <div class="sm:col-span-1 flex items-center">
+                    <span class="font-pixel text-xs uppercase tracking-wider text-[var(--accent-gold)] whitespace-nowrap">
+                      {social.NAME}
+                    </span>
+                  </div>
+                  <div class="sm:col-span-3 truncate">
+                    <a href={social.HREF} target="_blank" rel="noopener noreferrer" class="gothic-link text-base break-all">
+                      {social.TEXT}
+                    </a>
+                  </div>
+                </>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>

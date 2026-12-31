@@ -30,25 +30,33 @@ function formatWorkDate(input: Date | string) {
 
 <PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
   <TopLayout>
-    <div class="animate page-heading">
-      {WORK.TITLE}
+    <div class="animate">
+      <h1 class="page-heading mt-2">
+        {WORK.TITLE}
+      </h1>
+      <p class="mt-2 text-[15px] md:text-base text-[var(--text-secondary)]">
+        {WORK.DESCRIPTION}
+      </p>
+      <div class="gothic-divider mt-6" aria-hidden="true">
+        <span class="gothic-divider-sigil"></span>
+      </div>
     </div>
   </TopLayout>
   <BottomLayout>
-    <ul>
-      { 
+    <ul class="space-y-6 pb-8">
+      {
         work.map((entry) => (
-          <li class="animate border-b border-black/10 dark:border-white/25 mt-4 py-8 first-of-type:mt-0 first-of-type:pt-0 last-of-type:border-none">
-            <div class="text-sm uppercase mb-4">
-              {formatWorkDate(entry.data.dateStart)} - {formatWorkDate(entry.data.dateEnd)}
+          <li class="animate pixel-panel p-6 md:p-7">
+            <div class="font-pixel text-[10px] uppercase tracking-wider text-[var(--accent-gold)] mb-3">
+              {formatWorkDate(entry.data.dateStart)} &mdash; {formatWorkDate(entry.data.dateEnd)}
             </div>
-            <div class="text-black dark:text-white font-semibold">
+            <div class="font-display text-xl font-bold tracking-wide text-[var(--text-primary)]">
               {entry.data.company}
             </div>
-            <div class="text-sm font-semibold">
+            <div class="font-pixel text-[11px] uppercase tracking-wider text-[var(--accent-crimson)] mt-1 mb-4">
               {entry.data.role}
             </div>
-            <article class="prose dark:prose-invert">
+            <article class="pb-0">
               <entry.Content />
             </article>
           </li>

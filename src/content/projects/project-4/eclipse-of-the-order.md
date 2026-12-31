@@ -12,6 +12,8 @@ tags:
 
 > *Five were sent before you. The grave next to yours is empty.*
 
+![Crimson Nave — Eclipse of the Order](/images/crimson-nave.webp)
+
 *Eclipse of the Order* is a dark 2D soulslike metroidvania — a hard, hand-to-hand action RPG set in a connected gothic world. You play as a Reaper dug out of the earth to break five oaths, climb the Spire, and end the queen who chained the sun. Completed for **Windows** and **macOS** and preparing for **Steam** release, the game was independently reviewed as an *"incredible game"* with strong sales potential.
 
 ## World, Combat & Content

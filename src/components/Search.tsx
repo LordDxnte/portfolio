@@ -37,12 +37,12 @@ export default function Search({ data }: Props) {
       <SearchBar onSearchInput={onSearchInput} query={query} setQuery={setQuery} placeholderText="What are you looking for?" />
 
       {(query().length >= 2 && results().length >= 1) && (
-        <div class="mt-12">
-          <div class="text-sm uppercase mb-2">
+        <div class="mt-10">
+          <div class="font-pixel text-[11px] uppercase tracking-wider text-[var(--accent-gold)] mb-4">
             Found {results().length} results for {`'${query()}'`}
           </div>
-          <ul class="flex flex-col gap-3">
-            {results().map(result => (
+          <ul class="flex flex-col gap-4">
+            {results().map((result) => (
               <li>
                 <ArrowCard entry={result} pill={true} />
               </li>

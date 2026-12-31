@@ -26,12 +26,15 @@ const { Content } = await doc.render();
 <PageLayout title={title} description={`${title} for ${SITE.TITLE}`}>
   <TopLayout>
     <div class="animate">
-      <div class="page-heading">
+      <h1 class="page-heading">
         {title}
-      </div>
-      <p class="font-normal opacity-75">
+      </h1>
+      <p class="font-pixel text-[10px] uppercase tracking-wider text-[var(--accent-gold)] mt-3">
         Last updated: {formatDate(date)}
       </p>
+      <div class="gothic-divider mt-6" aria-hidden="true">
+        <span class="gothic-divider-sigil"></span>
+      </div>
     </div>
   </TopLayout>
   <BottomLayout>
