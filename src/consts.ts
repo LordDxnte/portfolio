@@ -3,27 +3,27 @@ import type { Site, Page, Links, Socials } from "@types"
 // Global
 export const SITE: Site = {
   TITLE: "Umais Jafry",
-  DESCRIPTION: "Portfolio and projects of Umais Jafry, a Python & Automation Developer.",
+  DESCRIPTION: "Portfolio and projects of Umais Jafry — Python Backend Developer, AI Automation Engineer, and creator of Eclipse of the Order.",
   AUTHOR: "Umais Jafry",
 }
 
 // Work Page
 export const WORK: Page = {
   TITLE: "Work",
-  DESCRIPTION: "Places I have worked and freelance experience.",
+  DESCRIPTION: "Shipped software, AI automation workflows, and freelance engineering experience.",
 }
 
 
 // Projects Page 
 export const PROJECTS: Page = {
   TITLE: "Projects",
-  DESCRIPTION: "Recent projects including autonomous agents, visual macros, and custom game engines.",
+  DESCRIPTION: "Shipped Python software, AI automation workflows, and commercial game systems.",
 }
 
 // Search Page
 export const SEARCH: Page = {
   TITLE: "Search",
-  DESCRIPTION: "Search all posts and projects by keyword.",
+  DESCRIPTION: "Search all shipped software, AI automation, and engineering projects by keyword.",
 }
 
 // Links
