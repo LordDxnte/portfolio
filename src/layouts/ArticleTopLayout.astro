@@ -8,7 +8,7 @@ type Props = {
 
 const { entry } = Astro.props
 const { collection, data, body } = entry
-const { title, summary, date, demoUrl, demoLabel, repoUrl, image, imageAlt } = data
+const { title, summary, date, demoUrl, demoLabel, repoUrl, downloadUrl, downloadLabel, video, videoLabel, image, imageAlt } = data
 ---
 
 <div>
@@ -42,7 +42,7 @@ const { title, summary, date, demoUrl, demoLabel, repoUrl, image, imageAlt } = d
     {summary}
   </p>
 
-  {(demoUrl || repoUrl) && (
+  {(demoUrl || repoUrl || downloadUrl) && (
     <div class="mt-6 flex flex-wrap gap-3">
       {demoUrl && (
         <a href={demoUrl} target="_blank" rel="noopener noreferrer" class="pixel-btn-primary gap-2">
@@ -50,6 +50,14 @@ const { title, summary, date, demoUrl, demoLabel, repoUrl, image, imageAlt } = d
             <use href="/ui.svg#globe" />
           </svg>
           <span>{demoLabel ?? "See Demo"}</span>
+        </a>
+      )}
+      {downloadUrl && (
+        <a href={downloadUrl} target="_blank" rel="noopener noreferrer" class="pixel-btn-primary gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="square" class="size-4 stroke-current" aria-hidden="true">
+            <path d="M12 3v12M6 10l6 6 6-6M4 21h16" />
+          </svg>
+          <span>{downloadLabel ?? "Download"}</span>
         </a>
       )}
       {repoUrl && (
@@ -61,6 +69,10 @@ const { title, summary, date, demoUrl, demoLabel, repoUrl, image, imageAlt } = d
         </a>
       )}
     </div>
+  )}
+
+  {video && (
+    <video src={video} poster={video.replace(/\.mp4$/, ".webp")} aria-label={videoLabel} controls muted loop playsinline preload="none" class="mt-8 w-full aspect-[1120/700] border-2 border-[var(--border-strong)]"></video>
   )}
 
   {image && !body.includes(image) && (

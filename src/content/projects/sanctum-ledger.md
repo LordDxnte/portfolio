@@ -14,6 +14,10 @@ tags:
 image: "/images/sanctum-ledger.webp"
 imageAlt: "Sanctum Ledger overview with an eclipse showing budget used, balances, spending charts and a savings goal, on sample data"
 repoUrl: "https://github.com/LordDxnte/sanctum-ledger"
+downloadUrl: "https://github.com/LordDxnte/sanctum-ledger/releases/latest"
+downloadLabel: "Download for Windows"
+video: "/videos/sanctum-ledger.mp4"
+videoLabel: "Silent video of Sanctum Ledger switching between its five 3D themes, on sample data"
 ---
 
 **Problem:** most budgeting apps want an account, a subscription or a few hundred megabytes of bundled browser. Sanctum Ledger is a small native app that keeps your money records on your own computer.

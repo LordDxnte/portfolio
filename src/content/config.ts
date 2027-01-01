@@ -24,6 +24,10 @@ const projects = defineCollection({
     demoUrl: z.string().optional(),
     demoLabel: z.string().optional(),
     repoUrl: z.string().optional(),
+    downloadUrl: z.string().optional(),
+    downloadLabel: z.string().optional(),
+    video: z.string().optional(),
+    videoLabel: z.string().optional(),
   }),
 })
 

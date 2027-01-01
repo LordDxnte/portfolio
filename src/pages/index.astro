@@ -10,7 +10,7 @@ const projects = (await getCollection("projects"))
   .slice(0, 3)
 ---
 
-<PageLayout title="Home" description={SITE.DESCRIPTION}>
+<PageLayout fullTitle={`${SITE.TITLE} | Python Backend Engineer`} description={SITE.DESCRIPTION}>
 
   <script is:inline src="/js/bg.js"></script>
 
