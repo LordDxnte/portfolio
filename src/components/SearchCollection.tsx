@@ -15,7 +15,7 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
   const [query, setQuery] = createSignal("")
   const [filter, setFilter] = createSignal(new Set<string>())
   const [collection, setCollection] = createSignal<CollectionEntry<"projects">[]>([])
-  const [descending, setDescending] = createSignal(false)
+  const [newestFirst, setNewestFirst] = createSignal(false)
 
   const fuse = new Fuse(data, {
     keys: ["slug", "data.title", "data.summary", "data.tags"],
@@ -35,11 +35,14 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
         )
       )
     )
-    setCollection(descending() ? filtered.toReversed() : filtered)
+    setCollection(newestFirst()
+      ? [...filtered].sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+      : filtered
+    )
   })
 
-  function toggleDescending() {
-    setDescending(!descending())
+  function toggleNewestFirst() {
+    setNewestFirst(!newestFirst())
   }
 
   function toggleTag(tag: string) {
@@ -138,13 +141,13 @@ export default function SearchCollection({ entry_name, data, tags }: Props) {
             </div>
             <button
               type="button"
-              onClick={toggleDescending}
+              onClick={toggleNewestFirst}
               class="flex flex-row items-center gap-1.5 font-pixel text-[10px] uppercase tracking-wider stroke-current text-[var(--accent-gold)] hover:text-[var(--accent-crimson)] transition-colors duration-150"
             >
-              <span>{descending() ? "Oldest" : "Newest"}</span>
+              <span>{newestFirst() ? "Newest" : "Featured"}</span>
               <svg class="size-4">
-                <use href="/ui.svg#sort-descending" class={descending() ? "block" : "hidden"} />
-                <use href="/ui.svg#sort-ascending" class={descending() ? "hidden" : "block"} />
+                <use href="/ui.svg#sort-descending" class={newestFirst() ? "block" : "hidden"} />
+                <use href="/ui.svg#sort-ascending" class={newestFirst() ? "hidden" : "block"} />
               </svg>
             </button>
           </div>

@@ -1,23 +1,23 @@
-import type { Site, Page, Links, Socials } from "@types"
+import type { Site, Page, Links, Socials, Skills } from "@types"
 
 // Global
 export const SITE: Site = {
   TITLE: "Umais Jafry",
-  DESCRIPTION: "Portfolio and projects of Umais Jafry — Python Backend Developer, AI Automation Engineer, and creator of Eclipse of the Order.",
+  DESCRIPTION: "Portfolio and projects of Umais Jafry — Python backend engineering, AI workflow automation, and full-stack desktop tools.",
   AUTHOR: "Umais Jafry",
 }
 
 // Work Page
 export const WORK: Page = {
   TITLE: "Work",
-  DESCRIPTION: "Shipped software, AI automation workflows, and freelance engineering experience.",
+  DESCRIPTION: "Independent projects, AI automation, and freelance client work.",
 }
 
 
 // Projects Page 
 export const PROJECTS: Page = {
   TITLE: "Projects",
-  DESCRIPTION: "Shipped Python software, AI automation workflows, and commercial game systems.",
+  DESCRIPTION: "Python backends, AI automation, desktop tools, and game systems.",
 }
 
 // Search Page
@@ -40,6 +40,22 @@ export const LINKS: Links = [
   { 
     TEXT: "Projects", 
     HREF: "/projects", 
+  },
+]
+
+// Skills
+export const SKILLS: Skills = [
+  {
+    NAME: "Backend",
+    ITEMS: ["Python", "FastAPI", "Async Python", "Pydantic v2", "SQLAlchemy 2.0", "PostgreSQL", "Alembic", "pytest", "Docker"],
+  },
+  {
+    NAME: "AI automation",
+    ITEMS: ["LLM structured outputs", "Groq API", "MCP", "Webhooks", "Discord & Telegram"],
+  },
+  {
+    NAME: "Full-stack & desktop",
+    ITEMS: ["Tauri v2", "Rust", "JavaScript", "TypeScript", "Astro", "Tailwind CSS", "Pygame-CE"],
   },
 ]
 

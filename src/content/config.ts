@@ -18,17 +18,13 @@ const projects = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()),
     draft: z.boolean().optional(),
+    order: z.number(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     demoUrl: z.string().optional(),
+    demoLabel: z.string().optional(),
     repoUrl: z.string().optional(),
   }),
 })
 
-const legal = defineCollection({
-  type: "content",
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-  }),
-})
-
-export const collections = { work, projects, legal }
+export const collections = { work, projects }

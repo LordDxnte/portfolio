@@ -1,15 +1,19 @@
 ---
 title: "Dante's Item Forge"
-summary: "High-speed gaming item optimizer using Python and Groq LPU inference."
-date: "Feb 2026"
+summary: "Small desktop app that asks an LLM on Groq for the best weapons, armor and items in a given game."
+date: "Apr 28, 2026"
+order: 5
 draft: false
 tags:
   - Python
-  - Groq LPU
-  - Optimization
+  - Groq API
+  - PyWebView
 repoUrl: "https://github.com/LordDxnte/dantes-item-forge"
 ---
 
-A dedicated high-speed optimizer designed for gaming item architectures. 
+**Problem:** finding a good build means digging through wikis and tier lists.
 
-This project leverages the lightning-fast inference capabilities of Groq's Language Processing Units (LPUs) combined with custom Python logic to instantly evaluate, optimize, and generate complex item stat distributions.
+- **Desktop interface:** a dark-mode window built with PyWebView, so no browser tab is needed.
+- **Local proxy:** requests go through a small Python `http.server` bound to `localhost`, which keeps the API key out of the interface code.
+- **Fast answers:** a Llama model on Groq suggests items for the game you enter.
+- **Packaging:** can be built into a single executable with PyInstaller on Windows and Linux.

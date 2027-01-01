@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Source of public/Umais_Jafry_Resume.pdf. Rebuild: open in Chrome, print, save as PDF (A4, no headers). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Umais Jafry - Resume</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<style>
+  @page { size: A4; margin: 11mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 9.6pt/1.42 Inter, Arial, sans-serif; color: #1e293b; }
+  a { color: #3730a3; text-decoration: none; }
+  h1 { font-size: 21pt; line-height: 1.15; letter-spacing: -0.02em; color: #0f172a; }
+  .role { font-size: 11pt; font-weight: 600; color: #3730a3; margin: 2px 0 4px; }
+  .contact { color: #475569; }
+  .contact a { color: #1e293b; border-bottom: 1px solid #cbd5e1; }
+  header { border-bottom: 2px solid #0f172a; padding-bottom: 7px; }
+  h2 { font-size: 10.5pt; letter-spacing: 0.06em; text-transform: uppercase; color: #3730a3; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin: 10px 0 5px; }
+  .item { margin-bottom: 6px; break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; gap: 12px; }
+  .head b { font-size: 10.2pt; color: #0f172a; }
+  .date { white-space: nowrap; font-weight: 500; color: #475569; }
+  .stack { color: #475569; }
+  ul { padding-left: 15px; }
+  li { margin-top: 1.5px; }
+  .main { background: #f8fafc; border-left: 3px solid #3730a3; border-radius: 3px; padding: 6px 10px; }
+  .skills p { margin-top: 2px; }
+  @media screen { body { max-width: 180mm; margin: 11mm auto; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Syed Muhammad Umais Jafry</h1>
+  <p class="role">Python Backend Engineer | AI Workflow Automation</p>
+  <p class="contact">Pakistan (Open to Remote) · <a href="mailto:lorddxnte603@gmail.com">lorddxnte603@gmail.com</a> · <a href="https://umais-jafry.vercel.app">umais-jafry.vercel.app</a><br>
+  <a href="https://github.com/LordDxnte">github.com/LordDxnte</a> · <a href="https://www.linkedin.com/in/umais-jafry-ba81b33a0/">linkedin.com/in/umais-jafry-ba81b33a0</a></p>
+</header>
+
+<h2>Summary</h2>
+<p>Python backend developer building async APIs, LLM-based automation and desktop tools. Creator of <i>Eclipse of the Order</i>, a completed 2D action game in Python for Windows and macOS, and triage-api, a tested FastAPI service that sorts incoming messages with an LLM.</p>
+
+<h2>Flagship project</h2>
+<div class="item main">
+  <div class="head"><span><b>Eclipse of the Order</b> · <a href="https://eclipse-of-the-order.vercel.app/">eclipse-of-the-order.vercel.app</a></span><span class="date">May 2026 – Jan 2027</span></div>
+  <p class="stack">Python, Pygame-CE · Windows and macOS · Steam release in preparation</p>
+  <ul>
+    <li>Completed a 2D dark-gothic metroidvania: 59 rooms, 10 areas, 21 bosses, 6 classes and 5 endings.</li>
+    <li>Built Sekiro-style posture combat, a persistent world state, and fixed 60-step game logic.</li>
+    <li>Designed progression around three stats (Might, Finesse, Arcana), skill trees, 20 weapons and 20 spells.</li>
+    <li>Created custom sprite and audio pipelines, and automated tests that play the game from start to ending.</li>
+  </ul>
+</div>
+
+<h2>Engineering and AI projects</h2>
+<div class="item">
+  <div class="head"><span><b>triage-api</b> · <a href="https://github.com/LordDxnte/triage-api">github.com/LordDxnte/triage-api</a> · <a href="https://lorddxnte.github.io/triage-api/">dashboard demo</a></span><span class="date">Jan 2027</span></div>
+  <p class="stack">Python, FastAPI, Pydantic v2, async SQLAlchemy 2.0, Alembic, PostgreSQL/SQLite, Groq API, pytest, Docker</p>
+  <ul>
+    <li>Built a backend that takes in emails, tickets and webhooks, then uses an LLM to prioritize and draft replies.</li>
+    <li>Made ingestion idempotent with a database constraint, so simultaneous duplicate requests store one event.</li>
+    <li>Validated every LLM reply against a Pydantic schema, with retries and backoff, crash recovery, and a pause on daily rate limits.</li>
+    <li>Covered by 112 automated tests that run in GitHub Actions on SQLite and PostgreSQL, where the Docker image is also built and smoke-tested.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><span><b>Sanctum Ledger</b> · <a href="https://github.com/LordDxnte/sanctum-ledger">github.com/LordDxnte/sanctum-ledger</a></span><span class="date">Jan 2027</span></div>
+  <p class="stack">Tauri v2, Rust, JavaScript, Tailwind CSS, Chart.js</p>
+  <ul>
+    <li>Built an offline desktop finance tracker that uses the system WebView instead of Chromium, for an installer of a few megabytes.</li>
+    <li>Used Rust commands over Tauri IPC to save data locally, with budgets, savings goals, charts and exports.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><span><b>AI Email Agent</b> · <a href="https://github.com/LordDxnte/AI-Email-Agent">github.com/LordDxnte/AI-Email-Agent</a></span><span class="date">Apr 2026</span></div>
+  <ul><li>Python script that reads unread Gmail over IMAP, summarizes it with Llama 3.1 on Groq, and posts a daily brief to Discord.</li></ul>
+</div>
+<div class="item">
+  <div class="head"><span><b>Astral Convergence and 3D prototypes</b> · <span class="stack">Python, Pygame-CE, Godot 4, Blender</span></span><span class="date">Sep – Nov 2026</span></div>
+  <ul><li>Prototyped a 2D soulslike with 4 biomes, and a 3D Godot 4 project that connects to Blender through MCP.</li></ul>
+</div>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="head"><span><b>Freelance Frontend UI/UX Developer, Rising Sign Marketing</b> · Remote</span><span class="date">Sep 2026</span></div>
+  <ul><li>Fixed layout, spacing and display bugs on a client pitch site, and improved its responsive layout.</li></ul>
+</div>
+
+<h2>Technical skills</h2>
+<div class="skills">
+  <p><b>Backend:</b> Python, FastAPI, asyncio, Pydantic v2, SQLAlchemy 2.0, PostgreSQL, SQLite, Alembic, pytest, Docker</p>
+  <p><b>AI automation:</b> LLM structured outputs, Groq API, MCP, webhooks, Discord and Telegram integrations</p>
+  <p><b>Full-stack and desktop:</b> Tauri v2, Rust, JavaScript, Astro, Tailwind CSS, HTML/CSS, Pygame-CE</p>
+  <p><b>Tools:</b> Git and GitHub Actions, uv, Postman, Linux (Mint), Windows, Vercel, Godot 4, Blender</p>
+</div>
+</body>
+</html>

@@ -1,7 +1,8 @@
 ---
 title: "Visual Automation Engine"
-summary: "Secure, vision-based macros for legacy systems and complex UI environments."
+summary: "Vision-based desktop automation for apps that have no API."
 date: "Jan 2026"
+order: 6
 draft: false
 tags:
   - Python
@@ -9,6 +10,6 @@ tags:
   - Macros
 ---
 
-A heavy-duty automation framework built for environments where traditional API access is impossible. 
+**Problem:** some desktop and legacy apps offer no API or webhooks to automate against.
 
-Instead of relying on web hooks, this engine uses computer vision to "see" the screen, allowing it to navigate complex UI environments, legacy systems, and heavily secured applications just like a human operator would.
+This engine uses computer vision to find elements on the screen, then drives the interface with macros, the way a person would.

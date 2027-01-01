@@ -161,6 +161,24 @@ header.scrolled {
     border-color: var(--accent-gold);
   }
 
+  /* Shown on project cards that have no screenshot */
+  .project-fallback {
+    @apply relative h-20 overflow-hidden flex items-center justify-center;
+    border-bottom: 2px solid var(--border-subtle);
+    background:
+      radial-gradient(circle at 50% 50%, rgba(200, 162, 74, 0.28), rgba(153, 27, 27, 0.18) 22%, transparent 55%),
+      var(--bg-badge);
+  }
+
+  .project-fallback-eclipse {
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background-color: #0b0a0f;
+    border: 2px solid var(--accent-gold);
+    box-shadow: 0 0 16px 3px rgba(220, 38, 38, 0.45);
+  }
+
   .pixel-btn-primary {
     @apply inline-flex items-center justify-center rounded-none font-pixel text-[13px] md:text-sm uppercase tracking-wider px-5 py-2.5 whitespace-nowrap transition-all duration-150 ease-in-out;
     background-color: var(--accent-crimson-deep);

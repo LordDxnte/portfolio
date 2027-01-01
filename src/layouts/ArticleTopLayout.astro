@@ -8,7 +8,7 @@ type Props = {
 
 const { entry } = Astro.props
 const { collection, data, body } = entry
-const { title, summary, date, demoUrl, repoUrl } = data
+const { title, summary, date, demoUrl, demoLabel, repoUrl, image, imageAlt } = data
 ---
 
 <div>
@@ -49,7 +49,7 @@ const { title, summary, date, demoUrl, repoUrl } = data
           <svg class="size-4 fill-current" aria-hidden="true">
             <use href="/ui.svg#globe" />
           </svg>
-          <span>See Demo</span>
+          <span>{demoLabel ?? "See Demo"}</span>
         </a>
       )}
       {repoUrl && (
@@ -61,6 +61,10 @@ const { title, summary, date, demoUrl, repoUrl } = data
         </a>
       )}
     </div>
+  )}
+
+  {image && !body.includes(image) && (
+    <img src={image} alt={imageAlt ?? ""} class="mt-8 w-full border-2 border-[var(--border-strong)]" />
   )}
 
   <div class="gothic-divider mt-8" aria-hidden="true">

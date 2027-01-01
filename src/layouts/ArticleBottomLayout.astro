@@ -11,7 +11,7 @@ const { Content } = await entry.render()
 
 const items = (await getCollection(collection))
   .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .sort((a, b) => a.data.order - b.data.order)
 const index = items.findIndex(x => x.slug === entry.slug)
 const prev = items[(index - 1 + items.length) % items.length]
 const next = items[(index + 1) % items.length]

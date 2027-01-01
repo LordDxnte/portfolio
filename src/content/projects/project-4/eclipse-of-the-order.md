@@ -1,13 +1,18 @@
 ---
 title: "Eclipse of the Order"
-summary: "A dark 2D soulslike metroidvania built in Python and pygame-ce — 59 rooms across 10 areas, 21 bosses, 6 classes, and 5 endings."
+summary: "Completed 2D dark-gothic action game in Python with posture-based combat, a persistent world and Windows and macOS builds."
 date: "Jan 2027"
+order: 3
 draft: false
 tags:
   - Python
   - Pygame-CE
   - Metroidvania
   - Systems Architecture
+image: "/images/crimson-nave.webp"
+imageAlt: "Crimson Nave area in Eclipse of the Order"
+demoUrl: "https://eclipse-of-the-order.vercel.app/"
+demoLabel: "Game website"
 ---
 
 > *Five were sent before you. The grave next to yours is empty.*
@@ -19,14 +24,15 @@ tags:
 ## World, Combat & Content
 
 - **Connected Gothic World:** **59 rooms across 10 areas**, built for deliberate exploration, routing, and atmospheric progression.
-- **21 Bosses:** **13 main bosses and 8 mini-bosses** built around readable hand-to-hand combat — dodge, parry, break their guard, and execute.
-- **Classes, Weapons & Magic:** **6 playable classes** (including one secret class), **20 weapons** with their own unique executions, and **20 spells across 5 schools of magic**.
+- **21 Bosses:** **13 main bosses and 8 mini-bosses** built around Sekiro-style posture combat: dodge, parry, break their guard, and execute.
+- **Classes, Weapons & Magic:** **6 playable classes**, **20 weapons** with their own unique executions, and **20 spells across 5 schools of magic**.
 - **Deep Progression & Replayability:** **Skill trees**, **boss powers**, **New Game+**, and an **endless mode**.
 - **Choice-Driven Endings:** **5 distinct endings** shaped by the choices you make across your run.
 - **Full Input Support:** Supports **keyboard, mouse, and controller** play.
 
 ## Technical Architecture
 
+- **Persistent World State:** opened doors, shortcuts, defeated bosses and story choices carry across the whole connected map and its saves.
 - **Custom Python Engine:** Engineered in **Python** and **pygame-ce** with roughly **64,000 lines of custom engine code**.
 - **Decoupled Game Loop:** **Fixed 60-step game logic** paired with smooth rendering at higher frame rates for consistent physics and crisp combat timing.
 - **Automated Full-Game Testing:** Built **automated end-to-end tests** that play the entire game from start to ending.

@@ -18,3 +18,8 @@ export type Socials = {
   TEXT: string
   HREF: string
 }[]
+
+export type Skills = {
+  NAME: string
+  ITEMS: string[]
+}[]
